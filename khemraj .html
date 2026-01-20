@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Topic Notification Alert System</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 40px;
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+select, button {
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+/* Notification container */
+#notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 300px;
+    z-index: 9999;
+}
+
+/* Notification card */
+.notification {
+    background: #ffffff;
+    border-left: 5px solid #2196f3;
+    padding: 15px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    animation: slideIn 0.4s ease;
+    position: relative;
+}
+
+/* Topic colors */
+.news { border-color: #2196f3; }
+.alert { border-color: #f44336; }
+.update { border-color: #4caf50; }
+
+/* Close button */
+.notification span {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Topic Notification Alert System</h2>
+
+<select id="topic">
+    <option value="news">News</option>
+    <option value="alert">Alert</option>
+    <option value="update">Update</option>
+</select>
+
+<button onclick="showNotification()">Send Notification</button>
+
+<div id="notification-container"></div>
+
+<script>
+function showNotification() {
+    const topic = document.getElementById("topic").value;
+    const container = document.getElementById("notification-container");
+
+    const messages = {
+        news: "Breaking News: New feature released!",
+        alert: "Alert! System maintenance required.",
+        update: "Update: Your profile was updated successfully."
+    };
+
+    const notification = document.createElement("div");
+    notification.className = `notification ${topic}`;
+    notification.innerHTML = `
+        <strong>${topic.toUpperCase()}</strong>
+        <p>${messages[topic]}</p>
+        <span onclick="this.parentElement.remove()">×</span>
+    `;
+
+    container.appendChild(notification);
+
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+        notification.remove();
+    }, 5000);
+}
+</script>
+
+</body>
+</html>
